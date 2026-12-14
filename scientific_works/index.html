@@ -1,1 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Научные труды — Гулевич Илья Викторович</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff6b9d;
+    --orange: #ff9a5c;
+    --purple: #a855f7;
+    --dark: #2a1a3a;
+    --text: #2b2233;
+    --muted: #6b5b7a;
+    --card: #ffffff;
+    --pastel: #f7ebff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    margin: 0; padding: 0;
+    color: var(--text);
+    line-height: 1.65;
+    background: linear-gradient(160deg, #ffe4ec 0%, #ffd6c9 35%, #f3e0ff 70%, #e8d9ff 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  a { color: var(--purple); text-decoration: none; transition: color 0.25s ease; }
+  a:hover { color: var(--pink); text-decoration: underline; }
 
+  .topblock {
+    background: var(--pastel); color: var(--purple);
+    padding: 8px 20px; font-size: 14px; letter-spacing: 0.3px;
+    border-bottom: 1px solid #ebd7fb;
+  }
+  .topblock a { color: var(--purple); font-weight: 600; }
+  .topblock a:hover { color: var(--pink); }
+
+  .header {
+    background: var(--pastel); padding: 30px 20px;
+    border-bottom: 2px solid #ebd7fb;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.08);
+  }
+  .header .container {
+    max-width: 1000px; margin: 0 auto; display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
+  }
+  .photo img { width: 160px; height: 200px; object-fit: cover; border: 4px solid #fff; border-radius: 12px; background: #ddd; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .info { flex: 1; min-width: 280px; }
+  .info h1 { margin: 0 0 12px; font-size: 32px; font-weight: 700; color: var(--dark); }
+  .info h3 { margin: 7px 0; font-size: 15px; font-weight: 400; color: var(--text); letter-spacing: 0.2px; }
+  .info h3 a { color: var(--purple); text-decoration: underline; text-decoration-color: rgba(168, 85, 247, 0.3); }
+  .info h3 a:hover { color: var(--pink); text-decoration-color: var(--pink); }
+
+  #menu {
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(8px);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px 6px;
+    box-shadow: 0 2px 12px rgba(168,85,247,0.12); position: sticky; top: 0; z-index: 10;
+  }
+  #menu a.button {
+    display: block; padding: 10px 22px; color: var(--dark); font-weight: 600; font-size: 15px; border-radius: 25px; transition: all 0.25s ease;
+  }
+  #menu a.button:hover {
+    background: linear-gradient(90deg, var(--pink), var(--orange)); color: #fff; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(255,107,157,0.4); text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  #menu a.colorfix {
+    background: linear-gradient(90deg, var(--pink), var(--orange)); color: #fff; box-shadow: 0 4px 14px rgba(255,107,157,0.35); text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+
+  .resume-nav {
+    max-width: 1000px; margin: 20px auto 0; padding: 12px 20px;
+    background: rgba(255,255,255,0.7); backdrop-filter: blur(6px); border-radius: 16px;
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    box-shadow: 0 2px 12px rgba(168,85,247,0.1);
+  }
+  .resume-nav a {
+    font-size: 13px; background: #fff; border: 1px solid #f0d9e8; padding: 5px 14px;
+    border-radius: 18px; color: var(--purple); transition: all 0.25s ease;
+    font-weight: 600; letter-spacing: 0.2px;
+  }
+  .resume-nav a:hover {
+    background: linear-gradient(90deg, var(--pink), var(--purple)); color: #fff;
+    border-color: transparent; text-decoration: none; transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(168,85,247,0.35); text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+
+  section {
+    max-width: 1000px; margin: 20px auto; background: var(--card);
+    padding: 28px 32px; border-radius: 16px; border: 1px solid #ebd7fb;
+    box-shadow: 0 4px 20px rgba(168,85,247,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;
+    scroll-margin-top: 80px;
+  }
+  section:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(168,85,247,0.22); }
+  section h3 { margin-top: 0; color: var(--dark); border-bottom: 2px solid #f3e6f5; padding-bottom: 8px; font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+
+  .pub-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .pub-list li {
+    position: relative;
+    padding: 20px 15px 20px 40px;
+    border-bottom: 1px solid #f3e6f5;
+    transition: background 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .pub-list li:last-child { border-bottom: none; }
+  .pub-list li:hover { background: #faf5ff; border-radius: 8px; }
+  
+  .pub-list li::before {
+    content: counter(pub-counter);
+    counter-increment: pub-counter;
+    position: absolute;
+    left: 0;
+    top: 22px;
+    width: 24px;
+    height: 24px;
+    background: var(--pastel);
+    color: var(--purple);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #ebd7fb;
+  }
+  
+  .pub-content {
+    flex: 1;
+  }
+  .pub-title {
+    display: block;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--dark);
+    margin-bottom: 6px;
+    text-decoration: underline;
+    text-decoration-color: rgba(168,85,247,0.3);
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  .pub-title.no-link {
+    text-decoration: none;
+    cursor: default;
+  }
+  .pub-title.no-link:hover {
+    color: var(--dark);
+  }
+  
+  .pub-authors {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  
+
+  .pub-abstract {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 2px solid #ebd7fb;
+    line-height: 1.5;
+  }
+
+  .pub-source {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .source-link {
+    color: var(--muted);
+    text-decoration: underline;
+    transition: color 0.2s ease;
+  }
+  .source-link:hover {
+    color: var(--pink);
+    text-decoration: underline;
+  }
+  
+
+  .btn-pdf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, var(--purple), #c084fc);
+    color: #fff !important;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(168,85,247,0.2);
+  }
+  .btn-pdf:hover {
+    background: linear-gradient(90deg, var(--pink), var(--orange));
+    color: #fff !important;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255,107,157,0.4);
+  }
+
+  .to-top {
+    position: fixed; bottom: 25px; right: 25px; width: 52px; height: 52px;
+    border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: bold; text-decoration: none;
+    box-shadow: 0 6px 20px rgba(168,85,247,0.45); transition: all 0.3s ease; z-index: 100;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  .to-top:hover { transform: translateY(-4px) scale(1.08); box-shadow: 0 10px 28px rgba(255,107,157,0.6); color: #fff; text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .header .container { flex-direction: column; align-items: center; text-align: center; }
+    .info h1 { font-size: 24px; }
+    section { padding: 20px; margin: 16px 10px; }
+    .pub-list li { flex-direction: column; gap: 15px; padding-bottom: 20px; align-items: flex-start; }
+    .btn-pdf { width: 100%; }
+    .to-top { bottom: 18px; right: 18px; width: 46px; height: 46px; font-size: 20px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    #menu, .resume-nav, .to-top, .btn-pdf { display: none; }
+    section { box-shadow: none; border: 1px solid #ccc; }
+    .header { box-shadow: none; border-bottom: 2px solid #ccc; }
+  }
+</style>
+</head>
+<body id="top">
+
+    <div class="topblock">
+      <a href="http://donntu.ru/" target="_blank">ДонНТУ</a> |
+      <a href="http://masters.donntu.ru/" target="_blank">Портал магистров</a>
+    </div>
+
+    <header class="header">
+      <div class="container">
+        <div class="photo">
+          <img src="../my_photo.jpg" alt="Фото магистра">
+        </div>
+        <div class="info">
+          <h1>Гулевич Илья Викторович</h1>
+          <h3><a href="https://fist.iknt.donntu.ru/" target="_blank">Факультет информационных систем и технологий</a></h3>
+          <h3><a href="https://kek.fist.donntu.ru/" target="_blank">Кафедра экономической кибернетики</a></h3>
+          <h3>Направление: 38.04.05 «Бизнес-информатика»</h3>
+          <h3>Тема ВКР: «Проектирование и реализация информационной системы управления жизненным циклом заказа для предприятия оценочной деятельности»</h3>
+        </div>
+      </div>
+    </header>
+
+    <div id="menu">
+      <a class="button color" href="../index.html">О себе</a>
+      <a class="button color" href="../diss/index.html">Реферат</a>
+      <a class="button colorfix" href="index.html">Научные труды</a>
+      <a class="button color" href="../ind/index.html">Индивидуальный раздел</a>
+    </div>
+
+    <nav class="resume-nav">
+      <a href="#my-pubs">Публикации автора</a>
+      <a href="#supervisor-pubs">Труды руководителя</a>
+    </nav>
+
+    <section id="my-pubs">
+      <h3>📚 Публикации автора</h3>
+      
+      <ul class="pub-list" style="counter-reset: pub-counter;">
+        <li>
+          <div class="pub-content">
+            <a href="article_b2b/index.html" class="pub-title">Особенности и перспективы развития В2В-сегмента рынка</a>
+            <div class="pub-authors">Авторы: <b>Гулевич И.В., Искра Е.А.</b></div>
+            <div class="pub-abstract">
+              В докладе рассматриваются особенности B2B-рынка, анализируются ключевые характеристики и перспективы развития B2B-сегмента. Рассматриваются тенденции, связанные с ростом роли цифровых инструментов в B2B-коммуникациях, а также изменения в потребительском поведении участников рынка. По результатам исследования представлены недостатки и преимущества В2В.
+            </div>
+            <div class="pub-source">
+              Источник: <a href="pdf/B2B_ist.pdf" target="_blank" class="source-link">Бизнес-инжиниринг сложных систем: модели, технологии, инновации: сборник материалов IX Международной научно-практической конференции</a>. — Донецк: ДонНТУ, 2024. — С. 69–72.
+            </div>
+          </div>
+          <a href="pdf/B2B.pdf" target="_blank" class="btn-pdf">Открыть в PDF</a>
+        </li>
+        
+        <li>
+          <div class="pub-content">
+            <a href="article_trade/index.html" class="pub-title">Специфика бизнес-процессов и информационных потоков в оптово-розничной торговле</a>
+            <div class="pub-authors">Авторы: <b>Гулевич И.В., Искра Е.А., Головань Л.А.</b></div>
+            <div class="pub-abstract">
+              Статья посвящена исследованию бизнес-процессов и информационных потоков в оптово-розничной торговле. Анализируются ключевые бизнес-процессы с выделением подпроцессов и характеристик информационных потоков между ними. Рассматриваются используемые классы информационных систем (CRM, WMS, POS), проблемы интеграции и рекомендации по организации единого информационного пространства.
+            </div>
+            <div class="pub-source">
+              Источник: <a href="pdf/TRADE_ist.pdf" target="_blank" class="source-link">Бизнес-инжиниринг сложных систем: модели, технологии, инновации: сборник материалов X Международной научно-практической конференции</a>. — Донецк: ДонНТУ, 2025. — С. 54–59.
+            </div>
+          </div>
+          <a href="pdf/TRADE.pdf" target="_blank" class="btn-pdf">Открыть в PDF</a>
+        </li>
+        
+        <li>
+          <div class="pub-content">
+            <a href="article_lukoil/index.html" class="pub-title">Оценка инновационного потенциала ПАО «ЛУКОЙЛ» в контексте цифровой трансформации</a>
+            <div class="pub-authors">Авторы: <b>Гулевич И.В., Искра Е.А.</b></div>
+            <div class="pub-abstract">
+              В докладе рассматривается подход к комплексной оценке инновационного потенциала компаний. Выполнена оценка инновационного потенциала ПАО «ЛУКОЙЛ» как фактора устойчивого развития в условиях глобальных энергетических изменений. Особое внимание уделено рекомендациям по цифровой трансформации процессов НИОКР через внедрение PLM-платформы.
+            </div>
+            <div class="pub-source">
+              Источник: <a href="pdf/LUKOIL_ist.pdf" target="_blank" class="source-link">Инструменты проектного управления и анализа данных в системах поддержки принятия решений: сборник материалов Всероссийской конференции</a>. — Донецк–Екатеринбург: ДонНТУ, 2025. — С. 32–36.
+            </div>
+          </div>
+          <a href="pdf/LUKOIL.pdf" target="_blank" class="btn-pdf">Открыть в PDF</a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="supervisor-pubs">
+      <h3>👨‍🏫 Научные труды руководителя (Искра Е.А.)</h3>
+      
+      <ul class="pub-list" style="counter-reset: pub-counter;">
+        
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">Разработка системы коэффициентов для оценки эффективности мероприятий по продвижению сайта</div>
+            <div class="pub-authors">Авторы: <b>Искра Е.А., Апанасенко А.В.</b></div>
+            <div class="pub-abstract">Разработана система коэффициентов для оценки эффективности мероприятий по продвижению сайта, позволяющая включить в модель показатели, ранее не имеющие количественного выражения.</div>
+            <div class="pub-source">Источник: <a href="pdf/iskra_1.pdf" target="_blank" class="source-link">Экономика и эффективность организации производства</a>. — 2016. — № 24. — С. 114–118.</div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">Оптимальный информационный базис корпоративной системы управления телекоммуникационными предприятиями</div>
+            <div class="pub-authors">Авторы: <b>Искра Е.А., Апанасенко А.В., Бродская А.В.</b></div>
+            <div class="pub-abstract">В статье представлена информационная архитектура и оптимальные условия интеграции данных в корпоративной системе предприятия телекоммуникационных услуг, как основа эффективного проектирования и управления данными.</div>
+            <div class="pub-source">Источник: <a href="pdf/iskra_2.pdf" target="_blank" class="source-link">Весенние дни науки ВШЭМ: сборник докладов международной конференции</a>. — Екатеринбург: УМЦ УПИ, 2017. — С. 467–473.</div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">Модель поддержки принятия решений в управлении жизненным циклом мобильного приложения</div>
+            <div class="pub-authors">Авторы: <b>Искра Е.А.</b></div>
+            <div class="pub-abstract">Статья посвящена актуальным вопросам управления жизненным циклом мобильных приложений. Определена необходимость использования комбинированных подход системно-динамического и агентного моделирования. Разработана модель поддержки принятия решений в среде имитационного моделирования AnyLogic 8.</div>
+            <div class="pub-source">Источник: <a href="pdf/iskra_3.pdf" target="_blank" class="source-link">Информатика и кибернетика</a>. — 2017. — № 3 (9). — С. 77–82.</div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">Применение когнитивных технологий в бизнесе</div>
+            <div class="pub-authors">Авторы: <b>Искра Е.А.</b></div>
+            <div class="pub-abstract">В статье обоснована актуальность использования когнитивных технологий в бизнес как частичное повторение функций человеческого мозга, ответственных за обработку и анализ информации. Рассмотрены особенности и преимущества их применения на примере системы IBM Watson.</div>
+            <div class="pub-source">Источник: <a href="pdf/iskra_4.pdf" target="_blank" class="source-link">Современные тенденции развития и перспективы внедрения инновационных технологий в машиностроении, образовании и экономике</a>. — 2017. — Т. 3, № 1 (2). — С. 134–137.</div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">Оценка эффективности внедрения мероприятий по продвижению сайта методами системной динамики</div>
+            <div class="pub-authors">Авторы: <b>Искра Е.А., Апанасенко А.В.</b></div>
+            <div class="pub-abstract">Рассмотрены теоретические основы комплекса интегрированных маркетинговых коммуникаций и интернет-маркетинга; предложена универсальная концептуальная схема функционирования сайта в сети Интернет; разработана системно-динамическая модель оценки эффективности внедрения мероприятий по продвижению сайта.</div>
+            <div class="pub-source">Источник: <a href="pdf/iskra_5.pdf" target="_blank" class="source-link">Новое в экономической кибернетике</a>. — 2017. — № 3. — С. 61–76.</div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">Концептуальный базис интегрированной модели анализа эффективности сетевого взаимодействия компаний</div>
+            <div class="pub-authors">Авторы: <b>Искра Е.А., Апанасенко А.В.</b></div>
+            <div class="pub-abstract">В статье предложен концептуальный базис интегрированной модели анализа эффективности сетевого воздействия компаний, которая позволяет оценить экономический эффект от вхождения бизнес-единицы в предпринимательскую сеть.</div>
+            <div class="pub-source">Источник: <a href="pdf/iskra_6.pdf" target="_blank" class="source-link">Новое в экономической кибернетике</a>. — 2017. — № 4. — С. 57–66.</div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">Продвижение мобильного приложения в конкурентной среде современного информационного общества</div>
+            <div class="pub-authors">Авторы: <b>Искра Е.А.</b></div>
+            <div class="pub-abstract">В работе рассматриваются вопросы продвижения мобильного приложения в условиях высокой конкуренции на рынке информационных продуктов.</div>
+            <div class="pub-source">Источник: <a href="pdf/iskra_7.pdf" target="_blank" class="source-link">Повышение конкурентоспособности социально-экономических систем в условиях трансграничного сотрудничества регионов</a>. — Ялта: ГПА, 2018. — С. 197–199.</div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">Imitation model of decision support for mobile applications lifecycle management</div>
+            <div class="pub-authors">Авторы: <b>Iskra O.A., Sizonenko E.A., Medvedeva M.</b></div>
+            <div class="pub-abstract">The paper addresses the actual issues of mobile applications life cycle management. There is determined a necessity for use of a combined approach involving system-dynamic and agent modeling in the process of mobile applications life cycle management.</div>
+            <!-- ССЫЛКА НА ELIBRARY -->
+            <div class="pub-source">Источник: <a href="https://www.elibrary.ru/item.asp?id=35752849" target="_blank" class="source-link">AIP Conference Proceedings</a>. — 2018. — Vol. 1978. — P. 440012.</div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">An integrated model of efficiency analysis of companies' network interaction</div>
+            <div class="pub-authors">Авторы: <b>Iskra H.A., Apanasenko A.V., Medvedeva M.A.</b></div>
+            <div class="pub-abstract">The article proposes an integrated model for the assessment of companies' network interaction efficiency. Basic concepts of assessing the economic effect of creating an entrepreneurial network based on the economic potential of the enterprise and financial flows are used.</div>
+            <!-- ССЫЛКА НА ELIBRARY -->
+            <div class="pub-source">Источник: <a href="https://www.elibrary.ru/item.asp?id=38652550" target="_blank" class="source-link">AIP Conference Proceedings</a>. — 2018. — Vol. 2040. — P. 050019.</div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">On the identification of threats to information security using the method of systemic dynamics</div>
+            <div class="pub-authors">Авторы: <b>Iskra E.A., Medvedev A.N., Brodskaya A.V., Medvedev N.A.</b></div>
+            <div class="pub-abstract">The purpose of this study is to develop a model of threats identification in the information security system of the mobile connection operator using the method of systemic dynamics. The model presented in the environment of imitation modeling Powersim Studio 7 allows assessing the impact of threats on assets.</div>
+            <!-- ССЫЛКА НА ELIBRARY -->
+            <div class="pub-source">Источник: <a href="https://www.elibrary.ru/item.asp?id=41630834" target="_blank" class="source-link">AIP Conference Proceedings</a>. — 2019. — Vol. 2116. — P. 200026.</div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">Модельный инструментарий оценки эффективности интернет-коммуникации в продвижении услуг связи</div>
+            <div class="pub-authors">Авторы: <b>Искра Е.А., Апанасенко А.В.</b></div>
+            <div class="pub-abstract">Целью данного исследования является разработка комплексной методики оценки эффективности мероприятий по продвижению сайта с использованием методов системной динамики. Разработана имитационная модель оценки эффективности продвижения сайта.</div>
+            <div class="pub-source">Источник: <a href="pdf/iskra_11.pdf" target="_blank" class="source-link">Новое в экономической кибернетике</a>. — 2019. — № 1. — С. 11–23.</div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-content">
+            <div class="pub-title no-link">Методика комплексной оценки обеспечения информационной безопасности</div>
+            <div class="pub-authors">Авторы: <b>Искра Е.А.</b></div>
+            <div class="pub-abstract">Целью данного исследования является разработка комплексной методики оценки обеспечения информационной безопасности бизнес-системы с учетом жизненного цикла ее информационной системы. Методика основана на трех основных моделях информационной безопасности.</div>
+            <div class="pub-source">Источник: <a href="pdf/iskra_12.pdf" target="_blank" class="source-link">Новое в экономической кибернетике</a>. — 2019. — № 1. — С. 88–98.</div>
+          </div>
+        </li>
+
+      </ul>
+    </section>
+
+    <a href="#top" class="to-top" title="Наверх">↑</a>
+
+</body>
+</html>
