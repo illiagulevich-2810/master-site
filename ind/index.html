@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Индивидуальный раздел — Гулевич Илья Викторович</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff6b9d;
+    --orange: #ff9a5c;
+    --purple: #a855f7;
+    --dark: #2a1a3a;
+    --text: #2b2233;
+    --muted: #6b5b7a;
+    --card: #ffffff;
+    --pastel: #f7ebff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    margin: 0; padding: 0;
+    color: var(--text);
+    line-height: 1.65;
+    background: linear-gradient(160deg, #ffe4ec 0%, #ffd6c9 35%, #f3e0ff 70%, #e8d9ff 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  a { color: var(--purple); text-decoration: none; transition: color 0.25s ease; }
+  a:hover { color: var(--pink); text-decoration: underline; }
+
+  .topblock {
+    background: var(--pastel); color: var(--purple);
+    padding: 8px 20px; font-size: 14px; letter-spacing: 0.3px;
+    border-bottom: 1px solid #ebd7fb;
+  }
+  .topblock a { color: var(--purple); font-weight: 600; }
+  .topblock a:hover { color: var(--pink); }
+
+  .header {
+    background: var(--pastel); padding: 30px 20px;
+    border-bottom: 2px solid #ebd7fb;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.08);
+  }
+  .header .container {
+    max-width: 1000px; margin: 0 auto; display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
+  }
+  .photo img { width: 160px; height: 200px; object-fit: cover; border: 4px solid #fff; border-radius: 12px; background: #ddd; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .info { flex: 1; min-width: 280px; }
+  .info h1 { margin: 0 0 12px; font-size: 32px; font-weight: 700; color: var(--dark); }
+  .info h3 { margin: 7px 0; font-size: 15px; font-weight: 400; color: var(--text); letter-spacing: 0.2px; }
+  .info h3 a { color: var(--purple); text-decoration: underline; text-decoration-color: rgba(168, 85, 247, 0.3); }
+  .info h3 a:hover { color: var(--pink); text-decoration-color: var(--pink); }
+
+  #menu {
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(8px);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px 6px;
+    box-shadow: 0 2px 12px rgba(168,85,247,0.12); position: sticky; top: 0; z-index: 10;
+  }
+  #menu a.button {
+    display: block; padding: 10px 22px; color: var(--dark); font-weight: 600; font-size: 15px; border-radius: 25px; transition: all 0.25s ease;
+  }
+  #menu a.button:hover {
+    background: linear-gradient(90deg, var(--pink), var(--orange)); color: #fff; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(255,107,157,0.4); text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  #menu a.colorfix {
+    background: linear-gradient(90deg, var(--pink), var(--orange)); color: #fff; box-shadow: 0 4px 14px rgba(255,107,157,0.35); text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+
+  .resume-nav {
+    max-width: 1000px; margin: 20px auto 0; padding: 12px 20px;
+    background: rgba(255,255,255,0.7); backdrop-filter: blur(6px); border-radius: 16px;
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    box-shadow: 0 2px 12px rgba(168,85,247,0.1);
+  }
+  .resume-nav a {
+    font-size: 13px; background: #fff; border: 1px solid #f0d9e8; padding: 5px 14px;
+    border-radius: 18px; color: var(--purple); transition: all 0.25s ease;
+    font-weight: 600; letter-spacing: 0.2px;
+  }
+  .resume-nav a:hover {
+    background: linear-gradient(90deg, var(--pink), var(--purple)); color: #fff;
+    border-color: transparent; text-decoration: none; transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(168,85,247,0.35); text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+
+  section {
+    max-width: 1000px; margin: 20px auto; background: var(--card);
+    padding: 28px 32px; border-radius: 16px; border: 1px solid #ebd7fb;
+    box-shadow: 0 4px 20px rgba(168,85,247,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;
+    scroll-margin-top: 80px;
+  }
+  section:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(168,85,247,0.22); }
+  section h3 { margin-top: 0; color: var(--dark); border-bottom: 2px solid #f3e6f5; padding-bottom: 8px; font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+  section h4 { color: var(--dark); margin: 16px 0 6px; font-size: 17px; font-weight: 700; }
+  section p { margin: 10px 0; text-align: justify; }
+  
+  .hobby-block { margin-bottom: 25px; }
+  .hobby-block h4 { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f3e6f5; padding-bottom: 4px; }
+
+  .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 15px;
+      align-items: start;
+  }
+
+  .gallery img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 2px solid #ebd7fb;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      z-index: 1;
+      cursor: pointer;
+      background: #f0f0f0;
+  }
+
+  .gallery img:hover {
+      transform: scale(1.15);
+      z-index: 99;
+      box-shadow: 0 15px 35px rgba(168,85,247,0.4);
+      border-color: var(--purple);
+  }
+
+
+  .mate-card {
+    background: #faf5ff;
+    border: 1px solid #ebd7fb;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mate-card:hover {
+    background: #fff;
+    border-color: var(--purple);
+    box-shadow: 0 6px 20px rgba(168,85,247,0.15);
+    transform: translateY(-2px);
+  }
+  .mate-name { font-weight: 700; color: var(--dark); font-size: 17px; }
+  .mate-desc { font-size: 14px; color: var(--text); }
+  .mate-link { font-size: 14px; color: var(--purple); text-decoration: underline; display: inline-block; margin-top: 5px; }
+  .mate-link:hover { color: var(--pink); }
+
+  .to-top {
+    position: fixed; bottom: 25px; right: 25px; width: 52px; height: 52px;
+    border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: bold; text-decoration: none;
+    box-shadow: 0 6px 20px rgba(168,85,247,0.45); transition: all 0.3s ease; z-index: 100;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  .to-top:hover { transform: translateY(-4px) scale(1.08); box-shadow: 0 10px 28px rgba(255,107,157,0.6); color: #fff; text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .header .container { flex-direction: column; align-items: center; text-align: center; }
+    .info h1 { font-size: 24px; }
+    section { padding: 20px; margin: 16px 10px; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .gallery img:hover { transform: scale(1.1); }
+    .to-top { bottom: 18px; right: 18px; width: 46px; height: 46px; font-size: 20px; }
+  }
+</style>
+</head>
+<body id="top">
+
+    <div class="topblock">
+      <a href="http://donntu.ru/" target="_blank">ДонНТУ</a> |
+      <a href="http://masters.donntu.ru/" target="_blank">Портал магистров</a>
+    </div>
+
+    <header class="header">
+      <div class="container">
+        <div class="photo">
+          <img src="../my_photo.jpg" alt="Фото магистра">
+        </div>
+        <div class="info">
+          <h1>Гулевич Илья Викторович</h1>
+          <h3><a href="https://fist.iknt.donntu.ru/" target="_blank">Факультет информационных систем и технологий</a></h3>
+          <h3><a href="https://kek.fist.donntu.ru/" target="_blank">Кафедра экономической кибернетики</a></h3>
+          <h3>Направление: 38.04.05 «Бизнес-информатика»</h3>
+          <h3>Тема ВКР: «Проектирование и реализация информационной системы управления жизненным циклом заказа для предприятия оценочной деятельности»</h3>
+        </div>
+      </div>
+    </header>
+
+    <div id="menu">
+      <a class="button color" href="../index.html">О себе</a>
+      <a class="button color" href="../diss/index.html">Реферат</a>
+      <a class="button color" href="../scientific_works/index.html">Научные труды</a>
+      <a class="button colorfix" href="index.html">Индивидуальный раздел</a>
+    </div>
+
+    <!-- Обновлено мини-меню (убрано видео) -->
+    <nav class="resume-nav">
+      <a href="#hobby">Хобби и увлечения</a>
+      <a href="#gallery">Фотогалерея</a>
+      <a href="#mates">Похожие увлечения</a>
+    </nav>
+
+    <!-- СЕКЦИЯ: ХОББИ -->
+    <section id="hobby">
+      <h3>🎮 Мои интересы и увлечения</h3>
+
+      <div class="hobby-block">
+        <h4>1. Компьютерные игры: больше, чем просто развлечение</h4>
+        <p>Игры занимают важное место в моей жизни. Для меня это своего рода дополнение к реальному миру, в котором сложно реализоваться сразу в нескольких направлениях. Игры дают уникальную возможность почувствовать себя человеком, который, не вставая со стула, в течение одного дня может стать победителем Лиги чемпионов, ведьмаком Геральтом из Ривии, великим римским полководцем или мэром мегаполиса.</p>
+        <p>Мои игровые предпочтения очень разнообразны. Меня привлекают пошаговые стратегии (серия Total War), градостроительные симуляторы (Cities Skylines 2) и игры в «контурные карты» (HOI4, EU4-5, CK3). С друзьями мы часто «угараем» в CS2 или Project Zomboid, а в одиночку я обожаю проработанные сюжетные игры с открытым миром (серия GTA, Ведьмак 3). Кроме того, соревновательные футбольные симуляторы вызывают у меня бурю самых разных эмоций.</p>
+        <p>Что касается киберспорта, то я не слежу за профессиональными турнирами. Однако, когда после тяжелого дня хочется получить удовольствие от новой игры или механики в старой, но нет желания или технической возможности разбираться с этим лично, я с удовольствием включаю летсплеи и стримы.</p>
+      </div>
+
+      <div class="hobby-block">
+        <h4>2. Кинематограф: гармония сюжета и визуала</h4>
+        <p>Кинематограф для меня — это не просто способ убить время, а настоящее искусство, в котором я ценю две ключевые составляющие: глубину сюжета и визуальное совершенство. В моем понимании, хороший фильм (особенно в жанрах триллера, драмы или научной фантастики) не может существовать без одного из этих элементов, но настоящий шедевр рождается там, где оба фактора сливаются воедино.</p>
+        <p>Когда в картине присутствует и захватывающая, многослойная история, и потрясающий визуальный ряд — глаз оторвать невозможно. Для меня эти элементы абсолютно взаимодополняемы: сюжет заставляет сопереживать героям и следить за развязкой, а визуал создает ту самую неповторимую атмосферу, которая остается с тобой после просмотра. Именно поэтому в моем списке любимых картин находятся такие разные и в то же время идеально сбалансированные работы, как «Интерстеллар», «Бесславные ублюдки» и «Джентльмены». В каждой из них режиссеру удалось создать уникальный мир, где форма и содержание находятся в идеальной гармонии. Я также с удовольствием смотрю аниме и слежу за новинками, которые могут предложить свежий взгляд на привычные жанры.</p>
+      </div>
+
+      <div class="hobby-block">
+        <h4>3. Музыка: саундтрек под любое настроение и состояние души</h4>
+        <p>Музыка в моей жизни выполняет роль универсального инструмента для управления настроением. Мой плейлист очень разнообразен и зависит от того, чем я занимаюсь и в каком состоянии нахожусь. Если мне нужно сделать рутинную работу, которая не требует активной мозговой деятельности, то на фоне отлично звучат хип-хоп и EDM. Энергичные биты ASAP Rocky или динамичные треки Fred again.. помогают поддерживать концентрацию и задают нужный темп.</p>
+        <p>Однако, когда настроение располагает к раздумьям, к анализу прожитого дня или к поиску ответов на важные вопросы, я обращаюсь к русскому року. Наутилус Помпилиус с их глубокими текстами и узнаваемым звучанием — это то, что помогает мне замедлиться и посмотреть на вещи под другим углом. В такие моменты музыка становится не просто фоном, а настоящим собеседником.</p>
+        <p>Иногда у меня возникает желание почувствовать себя ценителем виниловых пластинок, слушающим джаз, блюз или классические произведения в дорогой аудиофильской обстановке. Конечно, у меня пока нет ни проигрывателя, ни коллекции пластинок, но сама атмосфера этого процесса — неспешного, наполненного глубокими звуками и особым уютом — мне очень импонирует. Это еще одна грань музыки, которая меня привлекает.</p>
+      </div>
+
+      <div class="hobby-block">
+        <h4>4. Спорт и активный отдых: адреналин, азарт и перезагрузка</h4>
+        <p>Спорт для меня — это не просто необходимость поддерживать физическую форму, а активный отдых с элементами азартного интереса. Я люблю играть в настольный теннис (пинг-понг), где важна реакция, точность и умение быстро принимать решения. Также мне нравится футбол: я не только смотрю матчи, но и сам выхожу на поле. В составе команды мне удалось стать обладателем почетного 4-го места в турнире от GoodCity, что стало для меня отличным опытом командной игры и проверки собственных сил.</p>
+        <p>Отдельное место в моей жизни занимает стрельба из лука. Мне довелось попробовать это дважды: на стрельбище в Ростове и в римском парке в Геленджике. Оба раза это оставило исключительно приятные впечатления. Стрельба из лука требует не только физической силы и выносливости, но и абсолютного спокойствия, умения сконцентрироваться и контролировать дыхание. Это своего рода медитация, которая позволяет отвлечься от повседневной суеты и почувствовать себя частью чего-то более древнего и настоящего.</p>
+        <p>Активный отдых на природе — еще одна важная часть моей жизни. Походы, выезды на природу и просто прогулки помогают мне перезагрузиться, восстановить внутренний баланс и найти вдохновение для новых идей. Спорт и активность для меня — это источник энергии, который позволяет справляться с вызовами и двигаться вперед.</p>
+      </div>
+
+      <div class="hobby-block">
+        <h4>5. Азарт и изысканные вкусы</h4>
+        <p>Я — азартный игрок, который не любит проигрывать. Это у нас наследственное, уже не одно поколение. Именно поэтому настольные игры (Мафия, Лото, Монополия) занимают особое место в моей жизни. Кстати, в «Монополии» в крайней разыгровке я стал долларовым миллионером, а в «Лото» среди друзей заслуженно ношу звание лучшего кричателя.</p>
+        <p>Также я питаю слабость к хорошему вину. Мой любимый сорт — Пино Гриджио (Pinot Grigio). Это легкое, освежающее белое вино с приятной кислотностью и фруктовыми нотками, которое идеально подходит для расслабленного вечера. А в компании восьми соседей по двору мне удалось стать настоящим чемпионом по игре «Мафия».</p>
+      </div>
+
+    </section>
+
+    <!-- СЕКЦИЯ: ГАЛЕРЕЯ -->
+    <section id="gallery">
+      <h3>📸 Фотогалерея</h3>
+      <p>Несколько кадров из жизни (наведите курсор, чтобы увеличить).</p>
+      
+      <div class="gallery">
+        <!-- Вставьте свои фото в папку img/ с такими названиями -->
+        <img src="img/photo1.jpg" alt="Фото 1" onerror="this.src='https://via.placeholder.com/300x400/f7ebff/a855f7?text=Фото+1'">
+        <img src="img/photo2.jpg" alt="Фото 2" onerror="this.src='https://via.placeholder.com/300x400/f7ebff/a855f7?text=Фото+2'">
+        <img src="img/photo3.jpg" alt="Фото 3" onerror="this.src='https://via.placeholder.com/300x400/f7ebff/a855f7?text=Фото+3'">
+        <img src="img/photo4.jpg" alt="Фото 4" onerror="this.src='https://via.placeholder.com/300x400/f7ebff/a855f7?text=Фото+4'">
+        <img src="img/photo5.jpg" alt="Фото 5" onerror="this.src='https://via.placeholder.com/300x400/f7ebff/a855f7?text=Фото+5'">
+        <img src="img/photo6.jpg" alt="Фото 6" onerror="this.src='https://via.placeholder.com/300x400/f7ebff/a855f7?text=Фото+6'">
+        <img src="img/photo7.jpg" alt="Фото 7">
+        <img src="img/photo8.jpg" alt="Фото 8">
+        <img src="img/photo9.jpg" alt="Фото 9">
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ: МАГИСТРЫ -->
+    <section id="mates">
+      <h3>🤝 Магистры с похожими увлечениями</h3>
+      <p>Студенты нашего портала, с которыми у нас совпадают интересы (по данным портала магистров ДонНТУ):</p>
+
+      <div class="mate-card">
+        <div class="mate-name">Колесников Алексей Евгеньевич</div>
+        <div class="mate-desc">Современный мир трудно представить без компьютерных технологий. Одним из наиболее заметных направлений стали компьютерные игры, которые превратились из простого развлечения в сложные интерактивные произведения, объединяющие сюжет, графику и сетевое взаимодействие. Игры развлекают, обучают и помогают социализироваться.</div>
+        <a href="https://masters.donntu.ru/m2025/fist/kolesnikov/ind/index.html" target="_blank" class="mate-link">Перейти на страницу магистра →</a>
+      </div>
+
+      <div class="mate-card">
+        <div class="mate-name">Токарчуков (Магистр 2025)</div>
+        <div class="mate-desc">Counter-Strike 2: тактический отдых. Игровой процесс в CS2 — это способ разгрузить голову после долгого дня за программированием. Нравится тактическая составляющая, необходимость быстро думать и работать в команде. Азарт clutch-ситуаций, радость от удачного сетапа гранатами и общение с командой.</div>
+        <a href="https://masters.donntu.ru/m2025/fist/tokarchukov/ind/index.htm" target="_blank" class="mate-link">Перейти на страницу магистра →</a>
+      </div>
+
+      <div class="mate-card">
+        <div class="mate-name">Бражников (Магистр 2024)</div>
+        <div class="mate-desc">Программирование: создаю полезные проекты. Увлечен разработкой программных продуктов, которые приносят пользу. Стремится к постоянному изучению новых технологий и применению их на практике для решения реальных задач.</div>
+        <a href="https://masters.donntu.ru/2024/fist/brazhnikov/ind/index.htm" target="_blank" class="mate-link">Перейти на страницу магистра →</a>
+      </div>
+
+      <div class="mate-card">
+        <div class="mate-name">Яковлев (Магистр 2024)</div>
+        <div class="mate-desc">Каждый человек стремится найти своё место в этом мире, а также то, что вдохновляет. Для меня такими увлечениями стали шахматы, спорт и рисование. Эти три увлечения помогают развивать умственные, физические и творческие способности, достигая гармонии между различными аспектами личности.</div>
+        <a href="https://masters.donntu.ru/2024/fist/yakovlev/ind/index.htm" target="_blank" class="mate-link">Перейти на страницу магистра →</a>
+      </div>
+
+      <div class="mate-card">
+        <div class="mate-name">Шестаков (Магистр 2024)</div>
+        <div class="mate-desc">Как творческий человек с музыкальным образованием, я решил взять на себя интересный вызов — воссоздать песню Stromae - "Alors on danse" в Ableton Live, начиная с нуля. Это отличный способ проверить свои навыки в создании музыки и изучить, как строятся минималистичные композиции.</div>
+        <a href="https://masters.donntu.ru/2024/fist/shestakov/ind/index.htm" target="_blank" class="mate-link">Перейти на страницу магистра →</a>
+      </div>
+    </section>
+
+    <a href="#top" class="to-top" title="Наверх">↑</a>
+
+</body>
+</html>
