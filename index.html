@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О себе — Гулевич Илья Викторович</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /*  цветовая гамма  */
+  :root {
+    --pink: #ff6b9d;
+    --orange: #ff9a5c;
+    --purple: #a855f7;
+    --dark: #2a1a3a;
+    --text: #2b2233;
+    --muted: #6b5b7a;
+    --card: #ffffff;
+    --shadow: rgba(168, 85, 247, 0.15);
+    --pastel: #f7ebff;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+    line-height: 1.65;
+    background: linear-gradient(160deg, #ffe4ec 0%, #ffd6c9 35%, #f3e0ff 70%, #e8d9ff 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  
+  a { color: var(--purple); text-decoration: none; transition: color 0.25s ease; }
+  a:hover { color: var(--pink); text-decoration: underline; }
+
+  /*  верхняя полоска  */
+  .topblock {
+    background: var(--pastel);
+    color: var(--purple);
+    padding: 8px 20px;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid #ebd7fb;
+  }
+  .topblock a { color: var(--purple); font-weight: 600; opacity: 1; }
+  .topblock a:hover { color: var(--pink); text-decoration: underline; }
+
+  /*  шапка  */
+  .header {
+    background: var(--pastel);
+    padding: 30px 20px;
+    border-bottom: 2px solid #ebd7fb;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.08);
+  }
+  .header .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .photo img {
+    width: 160px;
+    height: 200px;
+    object-fit: cover;
+    border: 4px solid #fff;
+    border-radius: 12px;
+    background: #ddd;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+  .info { flex: 1; min-width: 280px; }
+  .info h1 { margin: 0 0 12px; font-size: 32px; font-weight: 700; color: var(--dark); }
+  .info h3 { margin: 7px 0; font-size: 15px; font-weight: 400; color: var(--text); letter-spacing: 0.2px; }
+  .info h3 a { color: var(--purple); text-decoration: underline; text-decoration-color: rgba(168, 85, 247, 0.3); }
+  .info h3 a:hover { color: var(--pink); text-decoration-color: var(--pink); }
+
+  /*  меню  */
+  #menu {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 6px;
+    box-shadow: 0 2px 12px rgba(168,85,247,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  #menu a.button {
+    display: block;
+    padding: 10px 22px;
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 25px;
+    transition: all 0.25s ease;
+  }
+  #menu a.button:hover {
+    background: linear-gradient(90deg, var(--pink), var(--orange));
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255,107,157,0.4);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  #menu a.colorfix {
+    background: linear-gradient(90deg, var(--pink), var(--orange));
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(255,107,157,0.35);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+
+  /*  якори  */
+  .resume-nav {
+    max-width: 1000px;
+    margin: 20px auto 0;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(168,85,247,0.1);
+  }
+  .resume-nav a {
+    font-size: 13px;
+    background: #fff;
+    border: 1px solid #f0d9e8;
+    padding: 5px 14px;
+    border-radius: 18px;
+    color: var(--purple);
+    transition: all 0.25s ease;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .resume-nav a:hover {
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    color: #fff;
+    border-color: transparent;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(168,85,247,0.35);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+
+  /*  секции  */
+  section {
+    max-width: 1000px;
+    margin: 20px auto;
+    background: var(--card);
+    padding: 22px 28px;
+    border-radius: 16px;
+    border: 1px solid #ebd7fb;
+    box-shadow: 0 4px 20px rgba(168,85,247,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px rgba(168,85,247,0.22);
+  }
+  section h3 {
+    margin-top: 0;
+    color: var(--dark);
+    border-bottom: 2px solid #f3e6f5;
+    padding-bottom: 8px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  section h4 { color: var(--dark); margin: 16px 0 6px; font-size: 16px; font-weight: 600; }
+  section h5 { color: var(--muted); margin: 10px 0 4px; font-size: 15px; font-weight: 600; letter-spacing: 0.2px; }
+  section ul { margin: 6px 0 6px 22px; padding: 0; list-style: none; }
+  section li { margin: 4px 0; position: relative; padding-left: 18px; }
+  section li::before { content: "◆"; position: absolute; left: 0; color: var(--pink); font-size: 11px; top: 3px; }
+  section p { margin: 8px 0; }
+
+  /*  видео  */
+  .video-wrapper {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #ebd7fb;
+    text-align: center;
+  }
+  .video-wrapper p {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .video-wrapper video {
+    width: 100%;
+    max-width: 500px; /* Уменьшенный размер видео */
+    display: block;
+    margin: 0 auto;
+    border-radius: 12px;
+    border: 2px solid #fff;
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.25);
+    background: #000;
+    outline: none;
+  }
+
+  /*  футер  */
+  footer {
+    text-align: center;
+    padding: 28px 15px 80px;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 30px;
+    border-top: 1px solid rgba(168,85,247,0.2);
+  }
+
+  /*  кнопка топ  */
+  .to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(168,85,247,0.45);
+    transition: all 0.3s ease;
+    z-index: 100;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  .to-top:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 10px 28px rgba(255,107,157,0.6);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  @media (max-width: 600px) {
+    .header .container { flex-direction: column; align-items: center; text-align: center; }
+    .info h1 { font-size: 24px; }
+    #menu a.button { padding: 8px 14px; font-size: 14px; }
+    section { padding: 18px 18px; margin: 16px 10px; }
+    .to-top { bottom: 18px; right: 18px; width: 46px; height: 46px; font-size: 20px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    #menu, .resume-nav, .to-top, .video-wrapper { display: none; }
+    section { box-shadow: none; border: 1px solid #ccc; }
+    .header { box-shadow: none; border-bottom: 2px solid #ccc; }
+  }
+</style>
+</head>
+<body id="top">
+    <div class="topblock">
+      <a href="http://donntu.ru/" target="_blank">ДонНТУ</a> |
+      <a href="http://masters.donntu.ru/" target="_blank">Портал магистров</a>
+    </div>
+
+    <header class="header">
+      <div class="container">
+        <div class="photo">
+          <img id="mag-photo" src="my_photo.jpg" alt="Фото магистра">
+        </div>
+        <div class="info">
+          <h1>Гулевич Илья Викторович</h1>
+          <h3>
+            <a href="https://fist.iknt.donntu.ru/" target="_blank">Факультет информационных систем и технологий</a>
+          </h3>
+          <h3>
+            <a href="https://kek.fist.donntu.ru/" target="_blank">Кафедра экономической кибернетики</a>
+          </h3>
+
+          <h3>Направление: 38.04.05 «Бизнес-информатика»</h3>
+
+          <h3>
+            Тема ВКР: «Проектирование и реализация информационной системы управления жизненным циклом заказа для предприятия оценочной деятельности»
+          </h3>
+        </div>
+      </div>
+    </header>
+
+    <div id="menu">
+      <a class="button colorfix" href="index.html">О себе</a>
+      <a class="button color" href="diss/index.html">Реферат</a>
+      <a class="button color" href="scientific_works/index.html">Научные труды</a>
+      <a class="button color" href="ind/index.html">Индивидуальный раздел</a>
+    </div>
+
+    <nav class="resume-nav">
+      <a href="#info">Инфо</a>
+      <a href="#edu">Образование</a>
+      <a href="#work">Опыт работы</a>
+      <a href="#lang">Языки</a>
+      <a href="#hobby">Увлечения</a>
+      <a href="#general">Общие навыки</a>
+      <a href="#pro">Проф. качества</a>
+      <a href="#soft">Надпроф. качества</a>
+      <a href="#future">Планы на будущее</a>
+    </nav>
+    
+    <section id="info">
+      <h3>📋 Основная информация</h3>
+      <p><b>Дата рождения:</b> 28.10.2003</p>
+      <p><b>Место рождения:</b> г. Донецк</p>
+
+      <!-- БЛОК С ВИДЕО (ТЕПЕРЬ ВНУТРИ ОСНОВНОЙ ИНФОРМАЦИИ) -->
+      <div class="video-wrapper">
+        <p>Видео-визитка</p>
+        <video controls preload="metadata">
+          <source src="video.mp4" type="video/mp4">
+          Ваш браузер не поддерживает видео.
+        </video>
+      </div>
+    </section>
+
+    <section id="edu">
+      <h3>🎓 Образование</h3>
+      <p><b>2010–2021 гг.</b> ГБОУ «Школа №97 г.о. Донецк»</p>
+      <p>
+        <b>2021–2025 гг.</b> ФГБОУ ВО «Донецкий национальный технический университет»,
+        факультет информационных систем и технологий,
+        кафедра экономической кибернетики,
+        направление «Бизнес-информатика», бакалавриат
+      </p>
+      <p>
+        <b>2025–2027 гг.</b> ФГБОУ ВО «Донецкий национальный технический университет»,
+        факультет информационных систем и технологий,
+        кафедра экономической кибернетики,
+        направление 38.04.05 «Бизнес-информатика», магистратура
+      </p>
+    </section>
+
+    <section id="work">
+      <h3>💼 Опыт работы</h3>
+      <p>
+        <b>Февраль 2026 г. — н.в.</b> ООО «Сервис оценки и экспертизы»,
+        должность: помощник оценщика
+      </p>
+    </section>
+
+    <section id="lang">
+      <h3>🌍 Владение языками</h3>
+      <ul>
+        <li>Русский — носитель языка</li>
+        <li>Украинский — средний уровень знания</li>
+        <li>Английский — элементарный уровень знания</li>
+      </ul>
+    </section>
+    
+    <section id="hobby">
+      <h3>🎮 Увлечения</h3>
+      <h4>Компьютерные игры</h4>
+      <ul>
+        <li>Стратегии</li>
+        <li>Triple-A проекты</li>
+        <li>Футбольные симуляторы</li>
+        <li>Шутеры</li>
+      </ul>
+
+      <h4>Фильмы и сериалы</h4>
+      <ul>
+        <li>Триллеры</li>
+        <li>Драмы</li>
+        <li>Фантастика</li>
+        <li>Приключения</li>
+        <li>Комедии</li>
+      </ul>
+      <p><b>Любимые фильмы:</b> «Интерстеллар», «Бесславные ублюдки», «Джентльмены», «Проект "Конец света"»</p>
+
+      <h4>Музыка</h4>
+      <ul>
+        <li>Хип-хоп</li>
+        <li>Трэп</li>
+        <li>Русский рок</li>
+        <li>EDM</li>
+      </ul>
+      <p><b>Любимые исполнители:</b> ASAP Rocky, Future, Наутилус Помпилиус, Fred again..</p>
+
+      <h4>Прочие увлечения</h4>
+      <ul>
+        <li>Стрельба из лука — двукратный стрелок</li>
+        <li>Настольный теннис (пинг-понг)</li>
+        <li>Футбол — обладатель почётного 4-го места в турнире от GoodCity</li>
+        <li>Винный сомелье</li>
+        <li>Чемпион по настольной игре «Мафия» среди восьми соседей по двору</li>
+        <li>Лучший кричатель настольной игры «Лото» среди друзей</li>
+        <li>Долларовый миллионер в крайней разыгровке настольной игры «Монополия»</li>
+      </ul>
+    </section>
+
+    <section id="general">
+      <h3>🛠 Общие навыки</h3>
+      <h4>Административные навыки</h4>
+      <ul>
+        <li>Ведение документооборота</li>
+        <li>Разработка технической и нормативной документации</li>
+      </ul>
+
+      <h4>Технические навыки</h4>
+      <ul>
+        <li>Техническая поддержка пользователей</li>
+        <li>Обеспечение информационной безопасности</li>
+      </ul>
+
+      <h4>IT-навыки</h4>
+      <ul>
+        <li>Анализ бизнес-процессов</li>
+        <li>Работа с базами данных</li>
+      </ul>
+
+      <h4>Коммуникационные навыки</h4>
+      <ul>
+        <li>Взаимодействие с клиентами и заказчиками</li>
+        <li>Ведение переговоров</li>
+      </ul>
+    </section>
+
+    <section id="pro">
+      <h3>💻 Профессиональные качества</h3>
+      <h4>Операционные системы</h4>
+      <ul>
+        <li>Windows (7 / 8 / 10 / 11)</li>
+      </ul>
+
+      <h4>Веб-технологии</h4>
+      <ul>
+        <li>HTML</li>
+      </ul>
+
+      <h4>Программы и инструменты</h4>
+      <h5>Офисные пакеты</h5>
+      <ul>
+        <li>Microsoft Office (Word / Excel / Access / Visio / Project / PowerPoint)</li>
+        <li>Google Workspace (Docs / Sheets / Slides / Forms)</li>
+      </ul>
+
+      <h5>Моделирование и проектирование</h5>
+      <ul>
+        <li>Enterprise Architect</li>
+        <li>Figma</li>
+      </ul>
+
+      <h5>Системы контроля версий</h5>
+      <ul>
+        <li>Git / GitHub</li>
+      </ul>
+    </section>
+
+    <section id="soft">
+      <h3>🤝 Надпрофессиональные качества</h3>
+      <ul>
+        <li>Умение работать в команде</li>
+        <li>Ответственность</li>
+        <li>Критическое и аналитическое мышление</li>
+        <li>Самоорганизация</li>
+        <li>Обучаемость</li>
+      </ul>
+    </section>
+
+    <section id="future">
+      <h3>🚀 Планы на будущее</h3>
+      <p>
+        В ближайшей перспективе планирую продолжить работу в оценочной компании,
+        последовательно углубляя свои знания и практические навыки в сфере оценки.
+        Это позволит мне не только закрепиться в профессии, но и пройти путь
+        от помощника оценщика до полноценного специалиста, самостоятельно
+        работающего с заказами и несущего ответственность за качество
+        результатов.
+      </p>
+      <p>
+        Уже сейчас я применяю полученные в университете знания на практике:
+        участвую в подготовке отчётов, изучаю нормативную базу и осваиваю
+        инструменты, которые используются в оценочной деятельности. Считаю,
+        что именно сочетание академической подготовки и реального опыта
+        позволяет расти быстрее и принимать более взвешенные решения.
+      </p>
+      <p>
+        В долгосрочной перспективе я вижу себя в сфере градостроения. Мне
+        близка идея создавать и развивать городскую среду, в которой людям
+        комфортно жить, работать и отдыхать. Оценка недвижимости, понимание
+        стоимости земельных участков и объектов, а также навыки анализа
+        бизнес-процессов — это хорошая база, которая поможет мне перейти
+        в градостроительную сферу осознанно и с уже готовым инструментарием.
+      </p>
+      <p>
+        В конечном итоге моя цель — участвовать в проектах, которые делают
+        города удобнее и современнее, улучшают качество жизни горожан и
+        создают пространство, где хочется оставаться надолго. Я понимаю,
+        что этот путь требует дополнительных знаний в области
+        градостроительства, архитектуры и городского планирования, и готов
+        к дальнейшему обучению и профессиональному развитию в этом
+        направлении.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h3>📞 Контактная информация</h3>
+      <ul>
+        <li>Email: <a href="mailto:illia.gulevich@gmail.com">illia.gulevich@gmail.com</a></li>
+        <li>Telegram: <a href="https://t.me/KryStAll1x789" target="_blank">@KryStAll1x789</a></li>
+      </ul>
+    </section>
+
+    <footer>© 2026 Гулевич Илья Викторович</footer>
+
+    <a href="#top" class="to-top" title="Наверх">↑</a>
+
+  </body>
+</html>
